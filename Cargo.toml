@@ -6,7 +6,8 @@ edition = "2024"
 [dependencies]
 axum="0.8.9"
 tokio="1.54.2"
-serde="1.0.230"
+serde={version="1.0.230", features=["derive"]}
 serde_json="1.0.157"
 dotenvy="0.15.7"
-time="0.3.55"
+time={version="0.3.55", features=["serde"]}
+sqlx={version="0.8", features=["postgres", "runtime-tokio", "time"]}
