@@ -1,7 +1,7 @@
 CREATE TABLE organizations (
     id BIGSERIAL PRIMARY KEY,
     name TEXT NOT NULL UNIQUE,
-    created_at TIMESTAMPZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE users (
@@ -10,32 +10,32 @@ CREATE TABLE users (
     password_hash TEXT NOT NULL,
     username TEXT NOT NULL,
     is_active BOOL NOT NULL DEFAULT TRUE,
-    created_at TIMESTAMPZ NOT NULL DEFAULT NOW(),
-    organization_id INT ,
-    last_seen TIMESTAMPZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    organization_id BIGINT ,
+    last_seen TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE user_role (
     id BIGSERIAL PRIMARY KEY,
     name TEXT NOT NULL,
     detail TEXT NOT NULL,
-    created_at TIMESTAMPZ NOT NULL DEFAULT NOW(),
-    creator_id INT NOT NULL,
-    organization_id INT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    creator_id BIGINT NOT NULL,
+    organization_id BIGINT NOT NULL
 );
 
 CREATE TABLE project_users (
     id BIGSERIAL PRIMARY KEY,
-    user_id INT NOT NULL,
-    project_id INT NOT NULL,
-    user_role_id INT NOT NULL,
+    user_id BIGINT NOT NULL,
+    project_id BIGINT NOT NULL,
+    user_role_id BIGINT NOT NULL
 );
 
 CREATE TABLE projects (
     id BIGSERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    template_id INT NOT NULL,
-    organization_id INT NOT NULL
+    template_id BIGINT NOT NULL,
+    organization_id BIGINT NOT NULL
 );
 
 CREATE TABLE templates (
@@ -47,18 +47,18 @@ CREATE TABLE tasks (
     id BIGSERIAL PRIMARY KEY,
     title TEXT NOT NULL,
     body TEXT NOT NULL DEFAULT '',
-    created_at TIMESTAMPZ NOT NULL DEFAULT NOW(),
-    project_id INT NOT NULL,
-    creator_id INT NOT NULL,
-    assignee_id INT NOT NULL,
-    type_id INT NOT NULL
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    project_id BIGINT NOT NULL,
+    creator_id BIGINT NOT NULL,
+    assignee_id BIGINT NOT NULL,
+    type_id BIGINT NOT NULL
 );
 
 CREATE TABLE task_types (
     id BIGSERIAL PRIMARY KEY,
     description TEXT NOT NULL,
-    created_at TIMESTAMPZ NOT NULL DEFAULT NOW(),
-    creator_id INT NOT NULL
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    creator_id BIGINT NOT NULL
 );
 
 ALTER TABLE users ADD CONSTRAINT fk_users_organizations FOREIGN KEY (organization_id) REFERENCES organizations(id);
