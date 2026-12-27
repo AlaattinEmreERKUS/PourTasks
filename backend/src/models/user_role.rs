@@ -3,11 +3,11 @@ use time::PrimitiveDateTime;
 
 #[derive(Serialize, Debug, sqlx::FromRow)]
 pub struct UserRole {
-    pub id: i32,
+    pub id: i64,
     pub name: Option<String>,
     pub detail: Option<String>,
     pub created_at: Option<PrimitiveDateTime>,
-    pub creator_id: i32,
+    pub creator_id: i64,
 }
 
 #[derive(Debug, Deserialize)]

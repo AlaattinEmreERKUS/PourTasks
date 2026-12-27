@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Debug, sqlx::FromRow)]
 pub struct Template {
-    pub id: i32,
+    pub id: i64,
     pub name: Option<String>,
 }
 
