@@ -1,5 +1,6 @@
 mod config;
 mod db;
+mod models;
 use crate::config::Config;
 use axum::{Router, extract::State, routing::get};
 use sqlx::PgPool;

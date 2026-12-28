@@ -1,12 +1,12 @@
 use serde::{Deserialize, Serialize};
-use time::PrimitiveDateTime;
+use time::OffsetDateTime;
 
 #[derive(Serialize, Debug, sqlx::FromRow)]
 pub struct UserRole {
     pub id: i64,
     pub name: Option<String>,
     pub detail: Option<String>,
-    pub created_at: Option<PrimitiveDateTime>,
+    pub created_at: Option<OffsetDateTime>,
     pub creator_id: i64,
 }
 

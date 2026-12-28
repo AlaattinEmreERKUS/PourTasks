@@ -11,7 +11,7 @@ CREATE TABLE users (
     username TEXT NOT NULL,
     is_active BOOL NOT NULL DEFAULT TRUE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    organization_id BIGINT ,
+    organization_id BIGINT NOT NULL,
     last_seen TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
